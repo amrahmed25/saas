@@ -72,7 +72,7 @@ export function Topbar({ title, onOpenMenu }: TopbarProps) {
         <Menu size={18} strokeWidth={1.7} />
       </button>
 
-      <div>
+      <div className="topbar-title">
         <small>مساحة المعلّم</small>
         <h1>{title}</h1>
       </div>
@@ -117,7 +117,7 @@ export function Topbar({ title, onOpenMenu }: TopbarProps) {
 
         {notifOpen && (
           <div
-            className="dz-card"
+            className="dz-card topbar-dropdown topbar-notif-dropdown"
             style={{
               position: 'absolute',
               top: 'calc(100% + 10px)',
@@ -228,7 +228,7 @@ export function Topbar({ title, onOpenMenu }: TopbarProps) {
 
         {profileOpen && (
           <div
-            className="dz-card"
+            className="dz-card topbar-dropdown topbar-profile-dropdown"
             style={{
               position: 'absolute',
               top: 'calc(100% + 10px)',

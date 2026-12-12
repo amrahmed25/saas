@@ -61,7 +61,7 @@ export function StudentProfileDrawer() {
           </span>
         </div>
 
-        <div className="mini4-grid" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
+        <div className="mini4-grid drawer-stats-grid">
           <div className="dz-card" style={{ padding: 12 }}>
             <span>المستحق</span>
             <b style={{ fontSize: 15 }}>

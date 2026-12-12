@@ -38,7 +38,7 @@ export function GroupsPage() {
         </button>
       </div>
 
-      <div className="reports-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+      <div className="reports-grid groups-grid">
         {groups.map((group) => (
           <div key={group.id} className="dz-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

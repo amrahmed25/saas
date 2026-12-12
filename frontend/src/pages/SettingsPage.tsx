@@ -39,7 +39,7 @@ export function SettingsPage() {
         </div>
       </div>
 
-      <div className="charts-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+      <div className="charts-grid charts-grid-equal">
         <div className="dz-card">
           <div className="card-head">
             <div>

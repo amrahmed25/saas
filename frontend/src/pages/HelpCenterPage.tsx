@@ -45,7 +45,7 @@ export function HelpCenterPage() {
         </div>
       </div>
 
-      <div className="charts-grid" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
+      <div className="charts-grid charts-grid-overview">
         <div className="dz-card">
           <div className="card-head">
             <div>

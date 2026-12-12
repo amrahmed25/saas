@@ -51,6 +51,7 @@ export function RevenueChart({ series }: RevenueChartProps) {
 
       {hoveredPoint && (
         <div
+          className="revenue-chart-tooltip"
           style={{
             position: 'absolute',
             top: 56,

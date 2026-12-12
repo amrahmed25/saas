@@ -69,6 +69,7 @@
 
   html {
     scroll-padding-top: env(safe-area-inset-top, 0px);
+    overflow-x: clip;
   }
 
   body {
@@ -78,6 +79,7 @@
     color: var(--ink);
     font-size: 14px;
     line-height: 1.5;
+    overflow-x: clip;
   }
 
   button,
@@ -307,6 +309,10 @@
   color: var(--mut);
 }
 
+.sidebar-backdrop {
+  display: none;
+}
+
 .mobile-menu-btn {
   display: none;
 }
@@ -386,6 +392,7 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 20px;
+  min-width: 0;
 }
 
 .kpi-grid {
@@ -393,6 +400,10 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
   margin-bottom: 16px;
+}
+
+.kpi-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .kpi-card {
@@ -443,6 +454,20 @@
   grid-template-columns: 1.7fr 1fr;
   gap: 14px;
   margin-bottom: 16px;
+}
+
+.charts-grid-overview {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.charts-grid-equal {
+  grid-template-columns: 1fr 1fr;
+}
+
+.charts-grid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .card-head {
@@ -538,6 +563,8 @@
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .dz-tab {
@@ -561,6 +588,10 @@
   flex-wrap: wrap;
   margin-bottom: 14px;
   align-items: center;
+}
+
+.toolbar .search-box {
+  max-width: 100%;
 }
 
 .status-chip {
@@ -591,6 +622,8 @@
 
 .table-wrap {
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .dz-table {
@@ -747,6 +780,14 @@
   gap: 14px;
 }
 
+.groups-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.drawer-stats-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .reports-grid .dz-card h4 {
   margin: 10px 0 4px;
   font-size: 16px;
@@ -800,6 +841,8 @@
 .field-control {
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin-top: 6px;
   height: 42px;
   border-radius: 10px;
@@ -904,32 +947,80 @@ textarea.field-control {
   z-index: 80;
   font-weight: 700;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  text-align: center;
 }
 
 .page-footer {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   color: var(--mut);
   font-size: 12px;
   padding: 14px 0 24px;
+}
+
+@media (max-width: 1120px) {
+  .topbar {
+    padding: 0 20px;
+    gap: 10px;
+  }
+  .topbar-title {
+    min-width: 0;
+  }
+  .topbar h1 {
+    font-size: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar .search-box {
+    width: 210px;
+  }
 }
 
 @media (max-width: 1100px) {
   .kpi-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-  .charts-grid {
+  .kpi-grid.kpi-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid,
+  .charts-grid.charts-grid-overview,
+  .charts-grid.charts-grid-equal {
     grid-template-columns: 1fr;
   }
   .reports-grid,
   .mini4-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .reports-grid.groups-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .topbar .search-box {
+    width: 170px;
+  }
+  .topbar .profile-chip div:last-child {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;
+  }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 65;
   }
   .sidebar-nav {
     position: fixed;
@@ -963,18 +1054,141 @@ textarea.field-control {
 
 @media (max-width: 560px) {
   .kpi-grid,
-  .reports-grid,
+  .kpi-grid.kpi-grid-4,
   .mini4-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .reports-grid {
+  .reports-grid,
+  .reports-grid.groups-grid {
     grid-template-columns: 1fr;
   }
   .kpi-val {
     font-size: 22px;
   }
+  .dz-card {
+    padding: 16px;
+  }
+  .card-head {
+    flex-wrap: wrap;
+  }
+  .page-header > div:first-child {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+  .page-header .dz-select {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
   .page-header .dz-btn {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
+    white-space: nowrap;
+  }
+  .toolbar .search-box {
+    width: 100% !important;
+  }
+  .toolbar .dz-select {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .toolbar > b {
+    flex: 1 1 100%;
+  }
+  .toolbar label:not(.search-box) {
+    display: flex !important;
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+  .toolbar label:not(.search-box) .dz-select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+  }
+  .toolbar > .dz-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .topbar h1 {
+    font-size: 16px;
+  }
+  .topbar-notif-dropdown {
+    position: fixed !important;
+    top: 68px !important;
+    inset-inline: 12px !important;
+    width: auto !important;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+  }
+  .topbar-profile-dropdown {
+    max-width: calc(100vw - 24px);
+  }
+  .revenue-chart-tooltip {
+    top: auto !important;
+    bottom: 12px;
+    inset-inline-end: 12px !important;
+    max-width: calc(100% - 24px);
+  }
+  .pagination-bar {
+    justify-content: center;
+    text-align: center;
+  }
+  .pagination-pages {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 410px) {
+  .kpi-grid,
+  .kpi-grid.kpi-grid-4,
+  .mini4-grid,
+  .drawer-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .topbar .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar .avatar-circle {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar h1 {
+    font-size: 15px;
+  }
+  .page-wrap {
+    padding: 12px;
+  }
+  .dz-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .modal-dialog {
+    padding: 18px;
+  }
+  .side-drawer {
+    padding: 18px;
+  }
+  .side-drawer .student-cell {
+    flex-wrap: wrap;
+  }
+  .drawer-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .timeline-list li {
+    flex-wrap: wrap;
+  }
+  .donut-ring {
+    width: 132px;
+    height: 132px;
+  }
+  .donut-inner {
+    width: 92px;
+    height: 92px;
   }
 }

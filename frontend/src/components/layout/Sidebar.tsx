@@ -60,7 +60,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/45 z-[65] md:hidden"
+          className="sidebar-backdrop"
           onClick={onClose}
           aria-hidden="true"
         />

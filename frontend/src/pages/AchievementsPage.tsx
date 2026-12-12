@@ -33,7 +33,7 @@ export function AchievementsPage() {
       <div className="reports-grid">
         {badges.map((badge) => (
           <div key={badge.id} className="dz-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <span
                 className="kpi-ico"
                 style={{
@@ -50,7 +50,7 @@ export function AchievementsPage() {
             </div>
             <h4>{badge.title}</h4>
             <p>{badge.description}</p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <small style={{ color: 'var(--mut)', fontWeight: 700 }}>
                 حصل عليها {formatArabicNumber(badge.recipientsCount)} طلاب
               </small>

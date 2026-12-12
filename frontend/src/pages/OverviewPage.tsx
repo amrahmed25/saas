@@ -23,7 +23,7 @@ export function OverviewPage() {
         </Link>
       </div>
 
-      <section className="kpi-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+      <section className="kpi-grid kpi-grid-4">
         <div className="dz-card kpi-card">
           <div className="kpi-top">
             <span>إجمالي الطلاب</span>
@@ -71,7 +71,7 @@ export function OverviewPage() {
         </div>
       </section>
 
-      <section className="charts-grid" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
+      <section className="charts-grid charts-grid-overview">
         <div className="dz-card">
           <div className="card-head">
             <div>
